@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { CardValidatorService } from '../services/CardValidatorService';
 import { ValidationResponse } from '../types';
 
@@ -13,20 +13,21 @@ export class CardValidatorController {
    * Handles the request to validate a card number.
    */
   public validate = (
-    req: Request<{}, {}, { cardNumber: string }>,
-    res: Response<ValidationResponse>
+    req: Request,
+    res: Response<ValidationResponse>,
+    next: NextFunction
   ): void => {
-    const { cardNumber } = req.body;
-
-    if (typeof cardNumber !== 'string' || cardNumber.trim() === '') {
-      res.status(400).json({
-        status: 'error',
-        message: 'Card number is required and must be a non-empty string',
-      });
-      return;
-    }
-
     try {
+      const { cardNumber } = req.body as { cardNumber: string };
+
+      if (typeof cardNumber !== 'string' || cardNumber.trim() === '') {
+        res.status(400).json({
+          status: 'error',
+          message: 'Card number is required and must be a non-empty string',
+        });
+        return;
+      }
+
       const { sanitizedNumber, isValid } = this.validatorService.validateCardNumber(cardNumber);
 
       res.status(200).json({
@@ -37,10 +38,7 @@ export class CardValidatorController {
         },
       });
     } catch (error) {
-      res.status(500).json({
-        status: 'error',
-        message: 'Internal server error during validation',
-      });
+      next(error);
     }
   };
 }
