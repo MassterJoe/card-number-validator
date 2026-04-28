@@ -8,9 +8,9 @@ describe('CardValidatorService', () => {
   });
 
   it('should return true for a valid card number (Luhn Algorithm)', () => {
-    // Valid sample test card number
+
     expect(service.validateCardNumber('79927398713').isValid).toBe(true);
-    // Another valid number
+
     expect(service.validateCardNumber('49927398716').isValid).toBe(true);
   });
 
