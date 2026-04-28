@@ -16,7 +16,7 @@ app.get('/', (req: Request, res: Response) => {
   res.status(200).json({ status: 'success', message: 'Card Number Validator API is running' });
 });
 
-app.use('/api/v1/card', cardValidatorRoutes);
+app.use('/api/card', cardValidatorRoutes);
 
 app.use((req: Request, res: Response) => {
   res.status(404).json({ status: 'error', message: 'Endpoint not found' });
