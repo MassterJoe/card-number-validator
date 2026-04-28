@@ -10,9 +10,52 @@ export class CardValidatorController {
   }
 
   /**
-   * Handles the request to validate a card number.
+   * @openapi
+   * /api/card/validate:
+   *   post:
+   *     summary: Validate a credit card number
+   *     description: Uses the Luhn Algorithm to check if a card number is valid.
+   *     tags: [Validation]
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             required:
+   *               - cardNumber
+   *             properties:
+   *               cardNumber:
+   *                 type: string
+   *                 example: "79927398713"
+   *                 description: The credit card number to validate (spaces and dashes are allowed).
+   *     responses:
+   *       200:
+   *         description: Validation check completed
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: object
+   *               properties:
+   *                 status:
+   *                   type: string
+   *                   example: "success"
+   *                 data:
+   *                   type: object
+   *                   properties:
+   *                     cardNumber:
+   *                       type: string
+   *                       example: "79927398713"
+   *                     isValid:
+   *                       type: boolean
+   *                       example: true
+   *       400:
+   *         description: Invalid input
+   *       500:
+   *         description: Internal server error
    */
   public validate = (
+
     req: Request,
     res: Response<ValidationResponse>,
     next: NextFunction

@@ -3,6 +3,23 @@
 This is a Backend Intern Assessment project to validate credit card numbers. 
 It exposes a single POST endpoint to check the validity of a given card number using the Luhn Algorithm.
 
+
+The api is live at https://card-number-validator.onrender.com/
+Interactive API Documentation (Swagger): [https://card-number-validator.onrender.com/api-docs](https://card-number-validator.onrender.com/api-docs)
+
+
+## API Usage
+**Endpoint:** `POST /api/card/validate`
+
+**Request Body:**
+```json
+{
+  "cardNumber": "79927398713"
+}
+```
+
+You can test with postman or any other API testing tool.
+
 ## Technology Stack
 - Node.js
 - TypeScript
@@ -35,39 +52,29 @@ It exposes a single POST endpoint to check the validity of a given card number u
 ### Installation
 1. Clone the repository
 2. Install the dependencies:
-   ```bash
+   ```
    npm install
    ```
 
 ### Running the Application
 To run the server in development mode (with auto-restart):
-```bash
 npm run dev
-```
+
 The server will start on `http://localhost:3000` (or the port specified in your `.env` file).
 
 To build the project for production:
-```bash
+
 npm run build
-```
+
 
 To run the compiled production code:
-```bash
+
 npm run start
-```
+
 
 ### Running Tests
 To execute the test suite (Unit and Integration tests):
-```bash
+
 npm run test
-```
 
-## API Usage
-**Endpoint:** `POST /api/v1/card/validate`
 
-**Request Body:**
-```json
-{
-  "cardNumber": "79927398713"
-}
-```

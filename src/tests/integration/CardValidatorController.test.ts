@@ -4,7 +4,7 @@ import app from '../../app';
 describe('CardValidatorController Integration Test', () => {
   it('should return 200 and isValid true for a valid card number', async () => {
     const res = await request(app)
-      .post('/api/v1/card/validate')
+      .post('/api/card/validate')
       .send({ cardNumber: '79927398713' });
 
     expect(res.status).toBe(200);
@@ -14,7 +14,7 @@ describe('CardValidatorController Integration Test', () => {
 
   it('should return 200 and isValid false for an invalid card number', async () => {
     const res = await request(app)
-      .post('/api/v1/card/validate')
+      .post('/api/card/validate')
       .send({ cardNumber: '79927398714' });
 
     expect(res.status).toBe(200);
@@ -24,7 +24,7 @@ describe('CardValidatorController Integration Test', () => {
 
   it('should return 400 for a missing card number', async () => {
     const res = await request(app)
-      .post('/api/v1/card/validate')
+      .post('/api/card/validate')
       .send({});
 
     expect(res.status).toBe(400);
@@ -34,7 +34,7 @@ describe('CardValidatorController Integration Test', () => {
 
   it('should return 400 when cardNumber is not a string', async () => {
     const res = await request(app)
-      .post('/api/v1/card/validate')
+      .post('/api/card/validate')
       .send({ cardNumber: 1234567890 });
 
     expect(res.status).toBe(400);

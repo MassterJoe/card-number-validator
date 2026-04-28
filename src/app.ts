@@ -3,6 +3,8 @@ import cors from 'cors';
 import cardValidatorRoutes from './routes/cardValidatorRoutes';
 import { errorHandler } from './middlewares/errorHandler';
 import dotenv from 'dotenv';
+import swaggerUi from 'swagger-ui-express';
+import { specs } from './swagger';
 
 const app: Application = express();
 dotenv.config();
@@ -11,6 +13,10 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+// Swagger Documentation
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
+
 
 app.get('/', (req: Request, res: Response) => {
   res.status(200).json({ status: 'success', message: 'Card Number Validator API is running' });
