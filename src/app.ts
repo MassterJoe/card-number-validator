@@ -1,4 +1,4 @@
-import express, { Application, Request, Response } from 'express';
+import express, { Application, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import cardValidatorRoutes from './routes/cardValidatorRoutes';
 import { errorHandler } from './middlewares/errorHandler';
@@ -15,7 +15,15 @@ app.use(cors());
 app.use(express.json());
 
 // Swagger Documentation
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
+app.use('/api-docs', (req: Request, res: Response, next: NextFunction) => {
+  // Ensure the trailing slash for Swagger UI assets
+  if (req.originalUrl === '/api-docs') {
+    return res.redirect(301, '/api-docs/');
+  }
+  next();
+}, swaggerUi.serve, swaggerUi.setup(specs, { explorer: true }));
+
+
 
 
 app.get('/', (req: Request, res: Response) => {
