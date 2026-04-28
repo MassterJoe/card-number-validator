@@ -5,8 +5,6 @@ It exposes a single POST endpoint to check the validity of a given card number u
 
 
 The api is live at https://card-number-validator.onrender.com/
-Interactive API Documentation (Swagger): [https://card-number-validator.onrender.com/api-docs](https://card-number-validator.onrender.com/api-docs)
-
 
 ## API Usage
 **Endpoint:** `POST /api/card/validate`
@@ -19,6 +17,10 @@ Interactive API Documentation (Swagger): [https://card-number-validator.onrender
 ```
 
 You can test with postman or any other API testing tool.
+
+Interactive API Documentation (Swagger): [https://card-number-validator.onrender.com/api-docs](https://card-number-validator.onrender.com/api-docs)
+
+
 
 ## Technology Stack
 - Node.js
